@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, ImagePlus, LoaderCircle, LockKeyhole, Search, Sparkles } from "lucide-react";
 import { Link, Navigate, Route, Routes, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import api, { getErrorMessage } from "./api.js";
+import api, { backendConfigured, getErrorMessage } from "./api.js";
 import Avatar from "./components/Avatar.jsx";
 import PostCard from "./components/PostCard.jsx";
 import Sidebar from "./components/Sidebar.jsx";
@@ -55,6 +55,7 @@ function AuthPage() {
         <p className="eyebrow">{mode === "login" ? "WELCOME BACK" : "YOUR NEXT CHAPTER"}</p>
         <h2>{mode === "login" ? "Good to see you." : "Find your people."}</h2>
         <p className="auth-subtitle">{mode === "login" ? "Sign in and pick up where you left off." : "Create an account. It only takes a minute."}</p>
+        {!backendConfigured && <div className="preview-notice" role="status">Frontend preview — the API is not connected yet, so sign-in and social features are unavailable.</div>}
         <form className="auth-form" onSubmit={submit}>
           {mode === "register" && <>
             <label>Full name<input required autoComplete="name" maxLength={60} value={values.fullName} onChange={(e) => setValues({ ...values, fullName: e.target.value })} placeholder="What should we call you?" /></label>
@@ -64,7 +65,7 @@ function AuthPage() {
           {mode === "login" && <label>Username or email<input required autoComplete="username" value={values.identifier} onChange={(e) => setValues({ ...values, identifier: e.target.value })} placeholder="you@example.com" /></label>}
           <label>Password<input required type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={mode === "register" ? 8 : undefined} maxLength={128} value={values.password} onChange={(e) => setValues({ ...values, password: e.target.value })} placeholder={mode === "register" ? "At least 8 characters" : "Your password"} /></label>
           {error && <p className="form-error" role="alert">{error}</p>}
-          <button className="primary-button auth-submit" disabled={busy}>{busy ? "One moment..." : mode === "login" ? "Sign in" : "Create account"} <ArrowRight size={17} /></button>
+          <button className="primary-button auth-submit" disabled={busy || !backendConfigured}>{busy ? "One moment..." : mode === "login" ? "Sign in" : "Create account"} <ArrowRight size={17} /></button>
         </form>
         <p className="auth-switch">{mode === "login" ? "New to Nexus?" : "Already have an account?"} <button onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(""); }}> {mode === "login" ? "Create an account" : "Sign in"}</button></p>
         <div className="auth-assurance"><LockKeyhole size={14} /> Your space is yours. Always.</div>

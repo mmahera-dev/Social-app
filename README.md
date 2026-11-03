@@ -39,6 +39,12 @@ Requirements: Node.js 20+ and a MongoDB instance.
 
 For production, set the same environment variables in the hosting provider, use HTTPS, use a long random `JWT_SECRET`, set `CLIENT_ORIGIN` to the exact deployed client origin, and run `npm run build` for the client and `npm start` for the API.
 
+## GitHub Pages frontend preview
+
+The workflow at `.github/workflows/pages.yml` builds and publishes the static client from the `main` branch. In the repository settings, enable **Pages → Build and deployment → GitHub Actions**. The site uses hash-based routes so profile and explore routes can be refreshed on Pages.
+
+GitHub Pages cannot host the Express API or MongoDB. Until an API is deployed, the published page is a frontend preview and sign-in/social features are intentionally unavailable. To connect a deployed API, set the repository Actions variable `VITE_API_URL` to its API base URL (including `/api`) and configure that API's CORS and secure cookie settings for the Pages site origin. Cross-site cookie restrictions can prevent authentication on the default `github.io` domain; a custom domain and compatible API cookie setup may be needed for a fully working app.
+
 ## Environment variables
 
 | Variable | Required | Description |

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import api from "../api.js";
+import api, { backendConfigured } from "../api.js";
 
 const AuthContext = createContext(null);
 
@@ -8,6 +8,11 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!backendConfigured) {
+      setLoading(false);
+      return;
+    }
+
     api.get("/auth/me")
       .then(({ data }) => setUser(data.user))
       .catch((error) => {
